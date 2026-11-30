@@ -4,8 +4,6 @@ import {
   Smartphone,
   MonitorSmartphone,
   LineChart,
-  Users,
-  Clapperboard,
   Sparkles,
   TrendingUp,
   Handshake,
@@ -17,7 +15,7 @@ import {
 // TODO: replace with the real WhatsApp number (international format, digits only).
 export const WHATSAPP_NUMBER = "910000000000";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Trinetra Media!")}`;
-export const SCHEDULE_URL = "#contact";
+export const SCHEDULE_URL = "/#contact";
 
 export const SOCIALS = {
   instagram: "https://www.instagram.com/sportsdistrict58/",
@@ -25,22 +23,24 @@ export const SOCIALS = {
 };
 
 export const NAV_LINKS = [
-  { label: "Our Services", href: "#services" },
-  { label: "Our Work", href: "#work" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Our Services", href: "/#services" },
+  { label: "Our Work", href: "/#work" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact Us", href: "/#contact" },
 ];
 
-// Clients shown in the "We Worked With" team sheet. `note` = what we did together (from the work captions).
-export const CLIENTS: { name: string; type: string; note: string }[] = [
-  { name: "ISPL T10", type: "League", note: "Event coverage & season wrap-up" },
-  { name: "Kolkata Knight Riders", type: "Franchise", note: "Player features & partner content" },
-  { name: "LLC Ten10", type: "League", note: "Live action coverage" },
-  { name: "Caribbean Premier League", type: "League", note: "Fan assembly before the final" },
-  { name: "12th Knight", type: "Fan Club", note: "Fan engagement & matchday content" },
-  { name: "Hitter Bat", type: "Brand", note: "Giveaway campaign" },
-  { name: "Six5Six Sport", type: "Brand", note: "Jersey partnership content" },
-  { name: "Runs to Roots", type: "Initiative", note: "Community initiative with KKR" },
+// Clients shown in the "Our Playing Field" team sheet. `note` = what we did together (from the work captions).
+// `note` = a few words on what we did; `logo` (optional) shows in the cell and animates on hover / tap; drop a transparent PNG in public/media/logos and add it here.
+export type Client = { name: string; type: string; note: string; logo?: { src: string; w: number; h: number } };
+export const CLIENTS: Client[] = [
+  { name: "ISPL T10", type: "League", note: "Event coverage", logo: { src: "/media/logos/ispl.png", w: 259, h: 355 } },
+  { name: "Kolkata Knight Riders", type: "Franchise", note: "Player & partner content", logo: { src: "/media/logos/kkr.png", w: 269, h: 420 } },
+  { name: "VCL", type: "League", note: "League coverage", logo: { src: "/media/logos/vcl.png", w: 370, h: 420 } },
+  { name: "Maharaja Trophy KSCA T20", type: "League", note: "Tournament coverage", logo: { src: "/media/logos/maharaja.png", w: 209, h: 254 } },
+  { name: "Pro Kabaddi League", type: "League", note: "League content", logo: { src: "/media/logos/pkl.png", w: 420, h: 150 } },
+  { name: "Cartoon Network", type: "Brand", note: "Brand content", logo: { src: "/media/logos/cartoon-network.png", w: 420, h: 255 } },
+  { name: "Andhra Tennis Ball Premier League", type: "League", note: "League coverage", logo: { src: "/media/logos/atbpl.png", w: 302, h: 257 } },
+  { name: "Gujarat Cricket League 2.0", type: "League", note: "League coverage", logo: { src: "/media/logos/gcl.png", w: 420, h: 317 } },
 ];
 
 export type Service = { title: string; description: string; icon: LucideIcon; tag: string };
@@ -61,31 +61,31 @@ export const SERVICES: Service[] = [
     tag: "02",
   },
   {
-    title: "Website & Tech",
+    title: "Celebrity & Influencers",
     description:
-      "Clean, functional websites with team info, schedules, galleries, and sponsor sections.",
-    icon: MonitorSmartphone,
+      "Celebrity management and influencer partnerships that put the right faces behind your brand.",
+    icon: Star,
     tag: "03",
+  },
+  {
+    title: "Sponsorships",
+    description:
+      "Sponsor decks, partnerships and activations that connect your property with the right brands.",
+    icon: Handshake,
+    tag: "04",
   },
   {
     title: "Marketing Strategy",
     description:
-      "Content planning, sponsor decks, and growth strategies tailored exclusively for you.",
+      "Content planning, campaigns and growth strategies tailored exclusively for you.",
     icon: LineChart,
-    tag: "04",
-  },
-  {
-    title: "Fan Engagement",
-    description:
-      "Challenges, shoutouts, WhatsApp groups — tools to keep fans involved on and off the field.",
-    icon: Users,
     tag: "05",
   },
   {
-    title: "Videos & Photoshoots",
+    title: "Website & Digital Solutions",
     description:
-      "Crisp edits, motion graphics, and player shoots that make your team look next-level.",
-    icon: Clapperboard,
+      "Clean, functional websites and digital platforms with schedules, galleries, and sponsor sections.",
+    icon: MonitorSmartphone,
     tag: "06",
   },
 ];
@@ -243,4 +243,16 @@ export const BENEFITS: Benefit[] = [
       "Highlight reels, stat cards, and spotlight posts to turn every player into a recognizable brand.",
     icon: Star,
   },
+];
+
+/**
+ * "The people behind Trinetra" — shown on /about.
+ * TODO: replace the placeholders with the real team (name, role, short bio, photo in /public/media/team).
+ */
+export type TeamMember = { name: string; role: string; bio: string; photo?: string };
+export const TEAM: TeamMember[] = [
+  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
+  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
+  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
+  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
 ];

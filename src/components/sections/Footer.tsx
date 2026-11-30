@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp, Mail } from "lucide-react";
 import { NAV_LINKS, SOCIALS, WHATSAPP_URL } from "@/lib/data";
 import { InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
@@ -57,22 +58,22 @@ export default function Footer() {
                   <Icon />
                 </a>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 aria-label="Contact"
                 className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-brand-charcoal transition-all hover:-translate-y-1 hover:border-brand-orange hover:bg-brand-orange"
               >
                 <Mail className="h-5 w-5" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-brand-silver sm:flex-row">
           <p>© 2026 Trinetra Media. All rights reserved.</p>
-          <a href="#hero" className="inline-flex items-center gap-2 transition-colors hover:text-brand-orange">
+          <Link href="/#hero" className="inline-flex items-center gap-2 transition-colors hover:text-brand-orange">
             Back to top <ArrowUp className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

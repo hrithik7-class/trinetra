@@ -12,7 +12,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 export const metadata: Metadata = {
   title: "Trinetra Media | Content for Teams & Leagues",
   description:
-    "We craft the stories of teams and leagues through bold, smart, and standout content — branding, social media, websites, marketing, fan engagement and video.",
+    "We craft the branding of teams and leagues through bold, smart, and standout content — branding, social media, websites, marketing, fan engagement and video.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { CalendarDays, Heart, MessageCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SCHEDULE_URL, SERVICES, WHATSAPP_URL } from "@/lib/data";
@@ -119,105 +119,198 @@ function PhotoWord({ children, src }: { children: string; src: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Auto-cycling reel stack                                             */
+/* Swipeable reel stack (drag / swipe on touch + mouse, auto-advances) */
 /* ------------------------------------------------------------------ */
 
 const REELS = [
-  { video: "/media/video/reel-freestyle.mp4", poster: "/media/img/reel-freestyle-poster.jpg", tag: "Reel", caption: "Freestyle Friday ⚽🔥" },
-  { video: "/media/video/goal.mp4", poster: "/media/img/goal.jpg", tag: "Matchday", caption: "Goal of the week ⚽" },
-  { video: "/media/video/crowd-cheering.mp4", poster: "/media/img/crowd-cheering-poster.jpg", tag: "Fans", caption: "The stands, from the stands" },
+  { video: "/media/video/hero-1.mp4", poster: "/media/img/hero-1.jpg", tag: "Interview", caption: "Player features, on location" },
+  { video: "/media/video/hero-2.mp4", poster: "/media/img/hero-2.jpg", tag: "GCL 2.0", caption: "Gujarat Cricket League 2.0" },
+  { video: "/media/video/hero-3.mp4", poster: "/media/img/hero-3.jpg", tag: "Promo", caption: "Season promo — watch live" },
+  { video: "/media/video/hero-4.mp4", poster: "/media/img/hero-4.jpg", tag: "VCL", caption: "Volleyball action, courtside" },
+  { video: "/media/video/hero-5.mp4", poster: "/media/img/hero-5.jpg", tag: "ISPL", caption: "ISPL event day, behind the scenes" },
 ];
-const REEL_MS = 3800;
+const REEL_MS = 6000;
+const SWIPE_DISTANCE = 70; // px dragged before a release counts as a swipe
+const SWIPE_VELOCITY = 450; // px/s flick
+
+const SPRING = { type: "spring", stiffness: 210, damping: 24, mass: 0.9 } as const;
+
+function ReelCard({
+  reel,
+  index,
+  pos,
+  front,
+  play,
+  zIndex,
+  onSwipe,
+  onDragState,
+}: {
+  reel: (typeof REELS)[number];
+  index: number;
+  pos: number; // 0 = front of the stack
+  front: number;
+  play: boolean;
+  zIndex: number;
+  onSwipe: () => void;
+  onDragState: (dragging: boolean) => void;
+}) {
+  const x = useMotionValue(0);
+  const isFront = pos === 0;
+
+  return (
+    <motion.div
+      style={{ x, zIndex, touchAction: "pan-y" }}
+      initial={{ opacity: 0, y: 80, rotate: 0 }}
+      animate={
+        play
+          ? { opacity: pos >= 3 ? 0 : pos === 2 ? 0.55 : 1, x: pos * 46, y: pos * -14, rotate: pos * 7, scale: 1 - pos * 0.07 }
+          : undefined
+      }
+      transition={{ ...SPRING, opacity: { duration: 0.4 }, delay: play && front === 0 && !isFront ? 0.4 + index * 0.1 : 0 }}
+      drag={isFront ? "x" : false}
+      dragMomentum={false}
+      dragElastic={0.85}
+      dragConstraints={{ left: 0, right: 0 }}
+      onDragStart={() => onDragState(true)}
+      onDragEnd={(_, info) => {
+        onDragState(false);
+        if (Math.abs(info.offset.x) > SWIPE_DISTANCE || Math.abs(info.velocity.x) > SWIPE_VELOCITY) onSwipe();
+        else animate(x, 0, SPRING); // not far enough: glide back
+      }}
+      whileDrag={{ cursor: "grabbing", scale: 1.03 }}
+      className={`absolute inset-0 origin-bottom-left overflow-hidden rounded-[1.8rem] border border-white/15 bg-brand-charcoal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] select-none ${
+        isFront ? "cursor-grab" : ""
+      }`}
+    >
+      {isFront ? (
+        <video
+          key={front}
+          src={reel.video}
+          poster={reel.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden
+          draggable={false}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={reel.poster} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
+
+      {/* reel chrome */}
+      <div className="pointer-events-none absolute inset-x-3 top-3">
+        <div className="flex gap-1">
+          {REELS.map((_, k) => (
+            <span key={k} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
+              {isFront && k === index && (
+                <motion.span
+                  key={front}
+                  className="block h-full bg-white"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: REEL_MS / 1000, ease: "linear" }}
+                />
+              )}
+              {k < index && <span className="block h-full w-full bg-white/70" />}
+            </span>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-between">
+          <span className="flex items-center gap-2 text-[11px] font-semibold">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-orange text-[9px] font-bold">TM</span>
+            trinetra.media
+          </span>
+          <span className="rounded-full bg-brand-orange px-2 py-0.5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase">
+            {reel.tag}
+          </span>
+        </div>
+      </div>
+      <div className="pointer-events-none absolute right-3 bottom-20 flex flex-col items-center gap-3 text-white">
+        <Heart className="h-5 w-5 fill-brand-orange text-brand-orange" />
+        <MessageCircle className="h-5 w-5" />
+        <Send className="h-5 w-5" />
+      </div>
+      <p className="pointer-events-none absolute inset-x-3 bottom-4 text-sm font-semibold">{reel.caption}</p>
+    </motion.div>
+  );
+}
 
 function ReelStack({ play }: { play: boolean }) {
   const [front, setFront] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [leaving, setLeaving] = useState<number | null>(null); // card that has just been swiped: stays on top while it flies to the back
+  const [touched, setTouched] = useState(false);
+
+  const next = () => {
+    setLeaving(front);
+    setFront((f) => (f + 1) % REELS.length);
+    setTouched(true);
+  };
+
+  // auto-advance; the timer restarts after every change and pauses while a card is being dragged
+  useEffect(() => {
+    if (!play || dragging) return;
+    const t = setTimeout(() => setFront((f) => (f + 1) % REELS.length), REEL_MS);
+    return () => clearTimeout(t);
+  }, [play, front, dragging]);
 
   useEffect(() => {
-    if (!play) return;
-    const t = setInterval(() => setFront((f) => (f + 1) % REELS.length), REEL_MS);
-    return () => clearInterval(t);
-  }, [play]);
+    if (leaving === null) return;
+    const t = setTimeout(() => setLeaving(null), 450);
+    return () => clearTimeout(t);
+  }, [leaving]);
 
   return (
     <div className="relative mx-auto h-[420px] w-[236px] sm:h-[500px] sm:w-[280px]">
       {REELS.map((r, i) => {
-        const pos = (i - front + REELS.length) % REELS.length; // 0 = front
-        const isFront = pos === 0;
+        const pos = (i - front + REELS.length) % REELS.length;
         return (
-          <motion.div
+          <ReelCard
             key={r.video}
-            initial={{ opacity: 0, y: 80, rotate: 0 }}
-            animate={
-              play
-                ? { opacity: pos === 2 ? 0.55 : 1, x: pos * 46, y: pos * -14, rotate: pos * 7, scale: 1 - pos * 0.07 }
-                : undefined
-            }
-            transition={{ duration: 0.8, ease: EASE, delay: play && front === 0 ? 0.6 + i * 0.1 : 0 }}
-            style={{ zIndex: 10 - pos }}
-            className="absolute inset-0 origin-bottom-left overflow-hidden rounded-[1.8rem] border border-white/15 bg-brand-charcoal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
-          >
-            {isFront ? (
-              <video
-                key={front}
-                src={r.video}
-                poster={r.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-hidden
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={r.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
-
-            {/* reel chrome */}
-            <div className="absolute inset-x-3 top-3">
-              <div className="flex gap-1">
-                {REELS.map((_, k) => (
-                  <span key={k} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
-                    {isFront && k === i && (
-                      <motion.span
-                        key={front}
-                        className="block h-full bg-white"
-                        initial={{ width: "0%" }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: REEL_MS / 1000, ease: "linear" }}
-                      />
-                    )}
-                    {k < i && <span className="block h-full w-full bg-white/70" />}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-3 flex items-center justify-between">
-                <span className="flex items-center gap-2 text-[11px] font-semibold">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-orange text-[9px] font-bold">TM</span>
-                  trinetra.media
-                </span>
-                <span className="rounded-full bg-brand-orange px-2 py-0.5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase">
-                  {r.tag}
-                </span>
-              </div>
-            </div>
-            <div className="absolute right-3 bottom-20 flex flex-col items-center gap-3 text-white">
-              <Heart className="h-5 w-5 fill-brand-orange text-brand-orange" />
-              <MessageCircle className="h-5 w-5" />
-              <Send className="h-5 w-5" />
-            </div>
-            <p className="absolute inset-x-3 bottom-4 text-sm font-semibold">{r.caption}</p>
-          </motion.div>
+            reel={r}
+            index={i}
+            pos={pos}
+            front={front}
+            play={play}
+            zIndex={i === leaving ? 11 : 10 - pos}
+            onSwipe={next}
+            onDragState={setDragging}
+          />
         );
       })}
+
+      {/* swipe hint, gone after the first swipe */}
+      <AnimatePresence>
+        {play && !touched && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ delay: 2 }}
+            className="pointer-events-none absolute -bottom-14 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 font-heading text-xs font-semibold tracking-[0.3em] text-white/60 uppercase"
+          >
+            <motion.span animate={{ x: [0, -6, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
+              ‹
+            </motion.span>
+            Swipe
+            <motion.span animate={{ x: [0, 6, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
+              ›
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* lower-third label */}
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         animate={play ? { opacity: 1, x: 0 } : undefined}
         transition={{ duration: 0.7, delay: 1.2, ease: EASE }}
-        className="absolute -bottom-6 -left-10 z-20 flex items-stretch overflow-hidden rounded-md shadow-xl sm:-left-16"
+        className="pointer-events-none absolute -bottom-6 -left-10 z-20 flex items-stretch overflow-hidden rounded-md shadow-xl sm:-left-16"
       >
         <span className="bg-brand-orange px-3 py-2 font-heading text-xs font-bold tracking-[0.2em] uppercase">Now showing</span>
         <AnimatePresence mode="wait">
@@ -229,7 +322,7 @@ function ReelStack({ play }: { play: boolean }) {
             transition={{ duration: 0.3 }}
             className="bg-white px-3 py-2 font-heading text-xs font-bold tracking-[0.2em] whitespace-nowrap text-brand-ink uppercase"
           >
-            {REELS[front].tag} content
+            {REELS[front].tag}
           </motion.span>
         </AnimatePresence>
       </motion.div>
@@ -317,7 +410,7 @@ export default function Hero() {
               {...rise(0.1)}
               className="block text-3xl text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.7)] sm:text-5xl lg:text-6xl"
             >
-              We craft the stories of
+              We craft the branding of
             </motion.span>
             <motion.span {...rise(0.25)} className="mt-2 flex items-end gap-3 text-[5.2rem] sm:text-[8rem] lg:text-[9.5rem] xl:text-[11rem]">
               <PhotoWord src="/media/img/goal.jpg">TEAMS</PhotoWord>
@@ -329,7 +422,7 @@ export default function Hero() {
           </h1>
 
           <motion.p {...rise(0.55)} className="mt-6 max-w-lg text-lg text-white/70 sm:text-xl">
-            Through bold, smart and standout content — from matchday reels to brand kits, built to win attention.
+            Through content, marketing, sponsorships and celebrity management, we connect sports, brands and entertainment.
           </motion.p>
 
           <motion.div {...rise(0.7)} className="mt-9 flex flex-wrap items-center gap-4">

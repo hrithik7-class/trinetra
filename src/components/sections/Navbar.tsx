@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { NAV_LINKS, WHATSAPP_URL } from "@/lib/data";
 import Logo from "@/components/ui/Logo";
@@ -36,7 +37,7 @@ export default function Navbar() {
             scrolled ? "glass shadow-[0_10px_40px_-12px_#00000066]" : "bg-transparent"
           }`}
         >
-          <a href="#hero" aria-label="Trinetra Media — home">
+          <Link href="/" aria-label="Trinetra Media — home">
             {/* During the intro the real logo is in the centre of the screen; it flies here on finish */}
             {done ? (
               <Logo shared />
@@ -45,7 +46,7 @@ export default function Navbar() {
                 <Logo />
               </span>
             )}
-          </a>
+          </Link>
 
           <motion.ul
             initial={false}

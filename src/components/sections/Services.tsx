@@ -24,20 +24,20 @@ const EXTRA: { media: Media; deliverables: string[] }[] = [
     deliverables: ["Reels", "Edits", "Posts"],
   },
   {
-    media: { kind: "image", src: "/media/img/stadium-aerial.jpg" },
-    deliverables: ["Team info", "Schedules", "Galleries", "Sponsor pages"],
+    media: { kind: "video", src: "/media/video/shoot-bts.mp4", poster: "/media/img/shoot-bts-poster.jpg" },
+    deliverables: ["Celebrity management", "Influencer campaigns", "Brand ambassadors"],
   },
   {
     media: { kind: "video", src: "/media/video/stadium-yellow.mp4", poster: "/media/img/stadium-yellow.jpg" },
-    deliverables: ["Content planning", "Sponsor decks", "Growth strategy"],
+    deliverables: ["Sponsor decks", "Partnerships", "Activations"],
   },
   {
     media: { kind: "video", src: "/media/video/crowd-cheering.mp4", poster: "/media/img/crowd-cheering-poster.jpg" },
-    deliverables: ["Challenges", "Shoutouts", "WhatsApp groups"],
+    deliverables: ["Content planning", "Campaigns", "Growth strategy"],
   },
   {
-    media: { kind: "video", src: "/media/video/shoot-bts.mp4", poster: "/media/img/shoot-bts-poster.jpg" },
-    deliverables: ["Edits", "Motion graphics", "Player shoots"],
+    media: { kind: "image", src: "/media/img/stadium-aerial.jpg" },
+    deliverables: ["Websites", "Schedules", "Galleries", "Sponsor pages"],
   },
 ];
 
@@ -92,7 +92,7 @@ export default function Services() {
           <SectionHeading index="01" label="What We Do" className="max-w-2xl">
             We shape how your
             <br />
-            team is <Underline>seen.</Underline>
+            brand is <Underline>seen.</Underline>
           </SectionHeading>
           <Reveal delay={0.1} className="max-w-sm">
             <p className="text-brand-muted">

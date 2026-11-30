@@ -1,15 +1,16 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Compass, PenTool, Rocket } from "lucide-react";
+import { ArrowUpRight, Handshake, Megaphone, TrendingUp } from "lucide-react";
+import Link from "next/link";
 import { useRef } from "react";
 import Reveal from "@/components/ui/Reveal";
-import SectionHeading, { Underline } from "@/components/ui/SectionHeading";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const steps = [
-  { icon: Compass, title: "Strategy", text: "Content planning and growth strategy tailored to your team." },
-  { icon: PenTool, title: "Design", text: "Brand kits, graphics, player profiles and stat cards." },
-  { icon: Rocket, title: "Execution", text: "Reels, shoots, websites and fan activations — delivered." },
+  { icon: Handshake, title: "Connect", text: "Sports, brands, talent and audiences brought together in one place." },
+  { icon: Megaphone, title: "Create", text: "Strategic media, content and marketing that tell your story." },
+  { icon: TrendingUp, title: "Grow", text: "Sponsorships, partnerships and management that go beyond the game." },
 ];
 
 export default function About() {
@@ -36,15 +37,26 @@ export default function About() {
 
       <div className="relative mx-auto -mt-[14vw] max-w-7xl px-5">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <SectionHeading
-            index="04"
-            label="About Trinetra"
-            intro="We help sports teams, leagues and brands build a strong digital presence — from strategy and design through to execution, under one roof."
-          >
-            The content team
-            <br />
-            behind your <Underline>team.</Underline>
-          </SectionHeading>
+          <div>
+            <SectionHeading
+              index="04"
+              label="About Trinetra"
+              intro="We bring together sports, brands, talent and audiences through strategic media, marketing, sponsorships and management — creating opportunities that go beyond the game."
+            >
+              <span className="block">More than media.</span>
+              <span className="mt-4 block text-3xl leading-[1] text-brand-orange sm:text-4xl md:text-5xl">
+                We build the connections behind the game.
+              </span>
+            </SectionHeading>
+            <Reveal delay={0.2}>
+              <Link
+                href="/about"
+                className="btn-shimmer mt-8 inline-flex items-center gap-2 rounded-full bg-brand-ink px-7 py-4 font-heading text-lg font-bold tracking-[0.15em] text-white uppercase transition-colors hover:bg-brand-orange"
+              >
+                The people behind Trinetra <ArrowUpRight className="h-5 w-5" />
+              </Link>
+            </Reveal>
+          </div>
 
           <div className="relative space-y-5">
             <div className="absolute top-6 bottom-6 left-8 w-px bg-gradient-to-b from-brand-orange via-brand-orange/40 to-transparent" />

@@ -4,7 +4,10 @@ import Clients from "@/components/sections/Clients";
 import Services from "@/components/sections/Services";
 import Work from "@/components/sections/Work";
 import WhyItMatters from "@/components/sections/WhyItMatters";
+import Partnerships from "@/components/sections/Partnerships";
+import Talent from "@/components/sections/Talent";
 import About from "@/components/sections/About";
+import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import Intro from "@/components/intro/Intro";
@@ -21,7 +24,10 @@ export default function Home() {
         <Services />
         <Work />
         <WhyItMatters />
+        <Partnerships />
+        <Talent />
         <About />
+        <FAQ />
         <Contact />
         <Footer />
       </main>
