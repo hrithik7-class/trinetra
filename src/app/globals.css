@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Trinetra Media palette
+   #FF6B1A primary orange — buttons, highlights, key stats, CTAs
+   #111111 black/charcoal — hero, navigation, footer, premium contrast
+   #FFFFFF white          — main content sections
+   #F3F4F6 light grey     — service cards, project backgrounds, separation */
+@theme {
+  --color-brand-orange: #ff6b1a;
+  --color-brand-orange-dark: #e2550a;
+  --color-brand-ink: #111111;
+  --color-brand-charcoal: #1c1c1c;
+  --color-brand-grey: #f3f4f6;
+  --color-brand-line: #e5e7eb;
+  --color-brand-muted: #6b7280;
+  --color-brand-silver: #a3a3a3;
+
+  --font-display: var(--font-display-face), "Big Shoulders", sans-serif;
+  --font-heading: var(--font-label-face), "Barlow Condensed", sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: var(--font-hand-face), "Caveat", cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  background: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Display headlines: heavy, tight, uppercase — scoreboard feel.
+   In the base layer so Tailwind utilities (tracking-*, font-*) can still override. */
+@layer base {
+  .font-display {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .font-heading {
+    font-weight: 600;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-brand-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brand-orange);
+  color: #ffffff;
+}
+
+/* ---------- Glass surfaces (for dark sections) ---------- */
+.glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: #111111b3;
+  border: 1px solid #ffffff14;
+}
+.glass-orange {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: #ff6b1a14;
+  border: 1px solid #ff6b1a33;
+}
+
+/* ---------- Glows ---------- */
+.text-glow-orange {
+  text-shadow: 0 0 10px #ff6b1a59, 0 0 28px #ff6b1a1f;
+}
+@keyframes cinematicGlow {
+  0%, 100% { text-shadow: 0 0 8px #ff6b1a66, 0 0 20px #ff6b1a22; filter: brightness(1); }
+  50% { text-shadow: 0 0 20px #ff6b1acc, 0 0 40px #ff6b1a66; filter: brightness(1.12); }
+}
+.animate-pulse-glow { animation: cinematicGlow 3s ease-in-out infinite; }
+
+@keyframes pulseGlow {
+  0% { opacity: .25; transform: scale(1) translate(0); }
+  50% { opacity: .4; transform: scale(1.15) translate(4%, -3%); }
+  100% { opacity: .25; transform: scale(.9) translate(-3%, 4%); }
+}
+.ambient-glow { animation: pulseGlow 12s ease-in-out infinite alternate; }
+
+/* ---------- Drifting dot backdrop ---------- */
+@keyframes backingDrift {
+  from { background-position: 0 0; }
+  to { background-position: 500px 500px; }
+}
+.backing-drift {
+  background-image: radial-gradient(circle at 1px 1px, #ff6b1a2e 1px, transparent 0);
+  background-size: 28px 28px;
+  animation: backingDrift 60s linear infinite;
+}
+.backing-drift-light {
+  background-image: radial-gradient(circle at 1px 1px, #1111111a 1px, transparent 0);
+  background-size: 26px 26px;
+  animation: backingDrift 60s linear infinite;
+}
+
+/* ---------- Tilt card shine ---------- */
+.tilt-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(
+    circle 240px at var(--shine-x, 0px) var(--shine-y, 0px),
+    #ff6b1a26 0%, #ff6b1a0d 45%, #fff0 80%
+  );
+  transition: opacity .15s;
+}
+
+/* ---------- Shimmer button ---------- */
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(90deg, #fff0 0%, #ffffff66 50%, #fff0 100%);
+  transform: rotate(25deg);
+  transition: all .7s cubic-bezier(.19, 1, .22, 1);
+}
+.btn-shimmer:hover::after { left: 140%; }
+
+/* ---------- Photo-in-text pan (hero) ---------- */
+@keyframes pan {
+  from { background-position: center, 0% 40%; }
+  to { background-position: center, 100% 60%; }
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 35s linear infinite; }
+.animate-marquee-reverse { animation: marquee 35s linear infinite reverse; }
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-marquee-reverse, .backing-drift, .backing-drift-light,
+  .ambient-glow, .animate-pulse-glow {
+    animation: none;
+  }
 }
