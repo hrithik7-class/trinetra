@@ -12,7 +12,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-brand-ink px-5 pt-20 pb-10 text-white">
+    <footer className="relative overflow-hidden bg-brand-ink px-5 pt-20 pb-28 md:pb-10 text-white">
       <div className="absolute inset-x-0 top-0 h-1 bg-brand-orange" />
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">

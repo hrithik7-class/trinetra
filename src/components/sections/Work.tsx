@@ -507,11 +507,11 @@ export default function Work() {
           index="02"
           label="Selected Work"
           className="mb-8 max-w-3xl px-2"
-          intro="Matchday coverage, player features and partner campaigns — produced for teams, leagues and the brands behind them."
+          intro="From sporting moments to brand partnerships, we create experiences, campaigns and content that move audiences."
         >
-          Built for <Underline>matchday.</Underline>
+          Our work.
           <br />
-          Made to be shared.
+          <Underline>Our impact.</Underline>
         </SectionHeading>
 
         {/* Sticky glass filter bar — floats over the reels while scrolling */}
