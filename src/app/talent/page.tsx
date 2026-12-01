@@ -8,7 +8,7 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 import { SCHEDULE_URL } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Talent Management | Trinetra Media",
+  title: "Talent Management | Trinetra Sports",
   description:
     "Celebrity and influencer management — meaningful connections between celebrities, athletes, influencers, brands and sporting events.",
 };

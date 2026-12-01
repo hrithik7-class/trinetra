@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { useIntro } from "@/components/intro/IntroContext";
 
 /** The "third eye" mark — shared by the logo and the intro animation. */
 export function EyeGlyph({ className = "h-5 w-5" }: { className?: string }) {
@@ -13,7 +14,7 @@ export function EyeGlyph({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-/** Trishul from the Trinetra Media logo, solid black (cut out of the brand artwork). */
+/** Trishul from the Trinetra Sports logo, solid black (cut out of the brand artwork). */
 export function TrishulGlyph({ className = "h-10 w-auto" }: { className?: string }) {
   return <Image src="/media/trishul.png" alt="" width={100} height={235} className={className} draggable={false} />;
 }
@@ -100,7 +101,9 @@ function Mark({ morph }: { morph: boolean }) {
  * Trinetra = "third eye" — shown as a trishul on an orange tile — an eye mark on an orange tile.
  * `shared` gives the mark and wordmark layoutIds so the intro can fly into this spot.
  */
-export default function Logo({ light = true, shared = false }: { light?: boolean; shared?: boolean }) {
+export default function Logo({ light = true, shared: sharedProp = false }: { light?: boolean; shared?: boolean }) {
+  const { skipped } = useIntro();
+  const shared = sharedProp && !skipped; // returning visitors: no fly-in, just the finished logo
   return (
     <span className="flex items-center gap-2 md:gap-2.5">
       <motion.span
@@ -117,7 +120,7 @@ export default function Logo({ light = true, shared = false }: { light?: boolean
         transition={{ layout: { duration: FLY, ease: [0.65, 0, 0.35, 1] } }}
         className={`font-display text-xl leading-none whitespace-nowrap md:text-3xl ${light ? "text-white" : "text-brand-ink"}`}
       >
-        Trinetra <span className="text-brand-orange">Media</span>
+        Trinetra <span className="text-brand-orange">Sports</span>
       </motion.span>
     </span>
   );

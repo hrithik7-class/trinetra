@@ -12,14 +12,17 @@ import {
   Star,
 } from "lucide-react";
 
-// TODO: replace with the real WhatsApp number (international format, digits only).
-export const WHATSAPP_NUMBER = "910000000000";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Trinetra Media!")}`;
+// International format, digits only (India +91).
+export const WHATSAPP_NUMBER = "917461071845";
+export const PHONE_DISPLAY = "+91 74610 71845";
+export const PHONE_HREF = `tel:+${WHATSAPP_NUMBER}`;
+export const EMAIL = "info@trinetrasports.com";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Trinetra Sports!")}`;
 export const SCHEDULE_URL = "/#contact";
 
 export const SOCIALS = {
-  instagram: "https://www.instagram.com/sportsdistrict58/",
-  linkedin: "https://www.linkedin.com/company/sports-district-58/",
+  instagram: "https://www.instagram.com/trinetra_media_/",
+  linkedin: "https://www.linkedin.com/company/trynt-mediain",
 };
 
 export const NAV_LINKS = [
@@ -90,7 +93,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type WorkCategory = "Events" | "Players" | "Fans" | "Partnerships";
+export type WorkCategory = "Match Hype" | "Branding" | "Sponsorships" | "Celebs";
 
 /**
  * Tile shape in the Our Work reels grid (4 columns on desktop, 2 on mobile):
@@ -104,13 +107,15 @@ export type WorkSize = "feature" | "reel" | "portrait" | "square" | "wide";
 
 export type WorkItem = {
   title: string;
+  /** Optional part of the title that gets the orange marker underline (must appear in `title`). */
+  highlight?: string;
   size: WorkSize;
   caption: string;
   client: string;
   tag: string;
   category: WorkCategory;
   image: string;
-  video: string;
+  video?: string; // optional: photo-only cards are fine
 };
 
 /**
@@ -121,7 +126,7 @@ export type WorkItem = {
  */
 export const WORK_LAYOUT: { title: string; size: WorkSize }[] = [];
 
-export const WORK_CATEGORIES: ("All" | WorkCategory)[] = ["All", "Events", "Players", "Fans", "Partnerships"];
+export const WORK_CATEGORIES: ("All" | WorkCategory)[] = ["All", "Match Hype", "Branding", "Sponsorships", "Celebs"];
 
 // HOW TO ARRANGE THE GRID
 //  • Order  = the order of this array (move an item up/down to change its position).
@@ -134,74 +139,104 @@ export const WORK_CATEGORIES: ("All" | WorkCategory)[] = ["All", "Events", "Play
 // Media are free Mixkit stock placeholders — swap the files in /public/media for real project assets.
 export const WORK: WorkItem[] = [
   {
-    title: "ISPL T10 Wrap-Up",
-    size: "feature",
-    caption: "@ispl_t10 wrapped up by @12thknight.bleeds.blue — witnessed Sachin & co live",
-    client: "ISPL T10",
-    tag: "Event Coverage",
-    category: "Events",
-    image: "/media/img/stadium-yellow.jpg",
-    video: "/media/video/stadium-yellow.mp4",
+    title: "Match Hype Highlights",
+    size: "wide",
+    caption: "Match Hype action captured and cut for the fans",
+    client: "Trinetra Sports",
+    tag: "Match Hype",
+    category: "Match Hype",
+    image: "/media/img/matchday-1.jpg",
+    video: "/media/video/matchday-1.mp4",
   },
   {
-    title: "Final Win Feature",
+    title: "Match Hype Reel",
     size: "reel",
-    caption: "With the star of Kolkata Knight Riders' very first final win @manvinder.bisla 💜💛🔥",
-    client: "KKR",
-    tag: "Player Feature",
-    category: "Players",
-    image: "/media/img/penalty-shot.jpg",
-    video: "/media/video/penalty-shot.mp4",
+    caption: "The energy of match hype, made to be shared",
+    client: "Trinetra Sports",
+    tag: "Match Hype",
+    category: "Match Hype",
+    image: "/media/img/matchday-2.jpg",
+    video: "/media/video/matchday-2.mp4",
   },
   {
-    title: "Live at LLC Ten10",
-    size: "square",
-    caption: "Kingshuk was in full flow and live in action making his mark at the #LLCTen10 league",
-    client: "LLC Ten10",
-    tag: "Live Action",
-    category: "Players",
-    image: "/media/img/goal.jpg",
-    video: "/media/video/goal.mp4",
-  },
-  {
-    title: "Runs to Roots",
-    size: "square",
-    caption: "Led by Juhi Chawla & KKR, Rizwan and Abhijeet with the Runs to Roots initiative",
-    client: "Runs to Roots",
-    tag: "Community",
-    category: "Partnerships",
-    image: "/media/img/team-hands.jpg",
-    video: "/media/video/team-hands.mp4",
-  },
-  {
-    title: "Knights Fan Assembly",
+    title: "Match Hype Moments",
     size: "reel",
-    caption: "The Knights' fan assembly before the Caribbean Premier League final",
-    client: "CPL",
-    tag: "Fan Engagement",
-    category: "Fans",
-    image: "/media/img/fans-phones.jpg",
-    video: "/media/video/fans-phones.mp4",
+    caption: "More match hype, straight from the sidelines",
+    client: "Trinetra Sports",
+    tag: "Match Hype",
+    category: "Match Hype",
+    image: "/media/img/matchday-3.jpg",
+    video: "/media/video/matchday-3.mp4",
   },
   {
-    title: "Hitter Bat Giveaway",
-    size: "feature",
-    caption: "Special giveaway: a one-of-a-kind tennis cricket bat from @hitterbat 🎁",
-    client: "Hitter Bat",
-    tag: "Giveaway",
-    category: "Fans",
-    image: "/media/img/fans-watching.jpg",
-    video: "/media/video/fans-watching.mp4",
-  },
-  {
-    title: "Six5Six × KKR",
+    title: "Match Hype Rewind",
     size: "reel",
-    caption: "In partnership with @six5sixsport, repping the KKR jersey with pride 💜💛",
-    client: "Six5Six",
-    tag: "Partnership",
-    category: "Partnerships",
-    image: "/media/img/team-cheer.jpg",
-    video: "/media/video/team-cheer.mp4",
+    caption: "Relive the biggest match hype moments",
+    client: "Trinetra Sports",
+    tag: "Match Hype",
+    category: "Match Hype",
+    image: "/media/img/matchday-4.jpg",
+    video: "/media/video/matchday-4.mp4",
+  },
+  {
+    title: "Sixit, Official Ball Partner",
+    highlight: "Official Ball Partner",
+    size: "portrait",
+    caption: "Sixit joins Max T10 as the official ball partner of South India's biggest tennis cricket league",
+    client: "Sixit × Max T10",
+    tag: "Sponsorship",
+    category: "Sponsorships",
+    image: "/media/img/sponsor-sixit.jpg",
+  },
+  {
+    title: "GMR ATBPL, Powered by am green",
+    highlight: "GMR ATBPL",
+    size: "portrait",
+    caption: "Andhra Tennisball Premier League 2026, 18-26 Sep, with GMR as title sponsor and am green powering the league",
+    client: "ATBPL",
+    tag: "Sponsorship",
+    category: "Sponsorships",
+    image: "/media/img/sponsor-atbpl.jpg",
+  },
+  {
+    title: "Brand in Motion",
+    size: "portrait",
+    caption: "Team and league branding brought to life on screen",
+    client: "Trinetra Sports",
+    tag: "Branding",
+    category: "Branding",
+    image: "/media/img/branding-1.jpg",
+    video: "/media/video/branding-1.mp4",
+  },
+  {
+    title: "Branding Reel",
+    size: "reel",
+    caption: "Identity, graphics and content built for the game",
+    client: "Trinetra Sports",
+    tag: "Branding",
+    category: "Branding",
+    image: "/media/img/branding-2.jpg",
+    video: "/media/video/branding-2.mp4",
+  },
+  {
+    title: "Closing the deal with Sonu Sood",
+    highlight: "Sonu Sood",
+    size: "portrait",
+    caption: "Sealing the partnership with Sonu Sood",
+    client: "Trinetra Sports",
+    tag: "Celebs",
+    category: "Celebs",
+    image: "/media/img/celeb-1.jpg",
+  },
+  {
+    title: "Closing the deal with Md Shami",
+    highlight: "Md Shami",
+    size: "portrait",
+    caption: "Sealing the partnership with Md Shami",
+    client: "Trinetra Sports",
+    tag: "Celebs",
+    category: "Celebs",
+    image: "/media/img/celeb-2.jpg",
   },
 ];
 
@@ -247,12 +282,46 @@ export const BENEFITS: Benefit[] = [
 
 /**
  * "The people behind Trinetra" — shown on /about.
- * TODO: replace the placeholders with the real team (name, role, short bio, photo in /public/media/team).
+ * Add a `photo` (file in /public/media/team) to any member to replace the initials tile.
  */
-export type TeamMember = { name: string; role: string; bio: string; photo?: string };
+export type TeamMember = { name: string; role: string; bio?: string; photo?: string };
 export const TEAM: TeamMember[] = [
-  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
-  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
-  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
-  { name: "Name", role: "Role", bio: "A line about what they do at Trinetra." },
+  {
+    name: "Nikhil D",
+    role: "Director",
+    bio: "Provides leadership and strategic oversight, guiding Trinetra Sports' business direction and long-term growth in sports and entertainment.",
+  },
+  {
+    name: "Roushan Kumar",
+    role: "Chief Executive Officer",
+    bio: "Leads Trinetra Sports' overall vision, business strategy and operations, building partnerships across sports, media and entertainment.",
+    photo: "/media/team/roushan.jpg",
+  },
+  {
+    name: "Md. Rizwan",
+    role: "Chief Content Officer",
+    bio: "Leads content strategy and creative direction, developing engaging digital content and social media campaigns for sports teams, leagues and brands.",
+  },
+  {
+    name: "Kingshuk Chakraborty",
+    role: "Chief Production Officer",
+    bio: "Oversees content production and execution, coordinating media workflows to deliver high-quality sports photography, videos and digital campaigns.",
+  },
+  {
+    name: "Purushottam Raj",
+    role: "Chief Marketing Officer",
+    bio: "Drives sports marketing, brand strategy, sponsorship opportunities and integrated marketing campaigns for leagues, brands and sporting properties.",
+    photo: "/media/team/purushottam.jpg",
+  },
+  {
+    name: "Ankit",
+    role: "Graphic Designer",
+    bio: "Creates impactful visual identities, branding materials and social media graphics that help sports teams, leagues and brands stand out.",
+    photo: "/media/team/ankit.jpg",
+  },
+  {
+    name: "Himanshu",
+    role: "Marketing Intern",
+    bio: "Supports digital marketing, campaign execution, market research and business development initiatives across Trinetra Sports' projects.",
+  },
 ];

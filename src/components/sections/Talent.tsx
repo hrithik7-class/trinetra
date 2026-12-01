@@ -15,18 +15,18 @@ export default function Talent() {
     <section id="talent" className="relative overflow-hidden bg-white px-5 py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
         <Reveal className="order-2 lg:order-1">
-          <div className="relative mx-auto max-w-xl">
+          <div className="relative mx-auto max-w-md">
             <span className="absolute -bottom-4 -left-4 h-full w-full rounded-[2rem] bg-brand-orange/15" />
             <motion.div
               whileHover={{ scale: 1.02, rotate: 0.6 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              className="relative aspect-[4/3] overflow-hidden rounded-[2rem]"
+              className="relative aspect-[4/5] overflow-hidden rounded-[2rem]"
             >
               <Image
-                src="/media/img/fans-phones.jpg"
-                alt="Fans capturing a moment on their phones"
+                src="/media/img/celeb-2.jpg"
+                alt="Md Shami with the Trinetra team"
                 fill
-                sizes="(min-width: 1024px) 560px, 90vw"
+                sizes="(min-width: 1024px) 448px, 90vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />

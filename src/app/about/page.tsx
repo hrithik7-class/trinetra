@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Handshake, Megaphone, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Handshake, Megaphone, TrendingUp, Users } from "lucide-react";
 import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { SCHEDULE_URL, TEAM } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "About Us | Trinetra Media",
+  title: "About Us | Trinetra Sports",
   description:
     "The people behind Trinetra — we bring together sports, brands, talent and audiences through strategic media, marketing, sponsorships and management.",
 };
@@ -72,26 +71,50 @@ export default function AboutPage() {
             <Reveal>
               <h2 className="font-display text-4xl leading-[0.92] sm:text-5xl md:text-6xl">Meet the team.</h2>
             </Reveal>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {/* phones: swipe sideways through the cards; larger screens: normal grid */}
+            <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
               {TEAM.map((m, i) => (
-                <Reveal key={i} delay={(i % 4) * 0.08}>
-                  <div className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-brand-orange/50">
+                <Reveal key={i} delay={(i % 4) * 0.08} className="h-auto w-[78%] shrink-0 snap-center sm:w-auto">
+                  <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-brand-orange/50">
                     <div className="relative grid aspect-[4/5] place-items-center bg-gradient-to-br from-brand-orange/25 via-brand-charcoal to-brand-ink">
                       {m.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.photo} alt={m.name} className="absolute inset-0 h-full w-full object-cover" />
                       ) : (
-                        <span className="font-display text-7xl text-white/20 transition-colors group-hover:text-brand-orange/60">TM</span>
+                        <span className="font-display text-7xl text-white/20 transition-colors group-hover:text-brand-orange/60">
+                          {m.name
+                            .replace(/\./g, "")
+                            .split(" ")
+                            .slice(0, 2)
+                            .map((w) => w[0])
+                            .join("")
+                            .toUpperCase()}
+                        </span>
                       )}
                     </div>
                     <div className="p-5">
                       <p className="font-display text-2xl leading-none">{m.name}</p>
                       <p className="mt-1 font-heading text-xs font-semibold tracking-[0.2em] text-brand-orange uppercase">{m.role}</p>
-                      <p className="mt-3 text-sm text-white/60">{m.bio}</p>
+                      {m.bio && <p className="mt-3 text-sm text-white/60">{m.bio}</p>}
                     </div>
                   </div>
                 </Reveal>
               ))}
+
+              {/* the rest of the crowd */}
+              <Reveal delay={(TEAM.length % 4) * 0.08} className="h-auto w-[78%] shrink-0 snap-center sm:w-auto">
+                <div className="group h-full overflow-hidden rounded-2xl border border-brand-orange/40 bg-white/[0.03] transition-colors hover:border-brand-orange">
+                  <div className="relative grid aspect-[4/5] place-items-center overflow-hidden bg-gradient-to-br from-brand-orange via-[#ff8a4c] to-brand-orange-dark">
+                    <span className="absolute -top-10 -right-10 h-44 w-44 rounded-full bg-white/10" />
+                    <span className="absolute -bottom-14 -left-10 h-52 w-52 rounded-full bg-black/10" />
+                    <Users className="relative h-24 w-24 text-white transition-transform duration-500 group-hover:scale-110" strokeWidth={1.8} />
+                  </div>
+                  <div className="p-5">
+                    <p className="font-display text-2xl leading-none">And many more</p>
+                    <p className="mt-1 font-heading text-xs font-semibold tracking-[0.2em] text-brand-orange uppercase">Behind the scenes</p>
+                  </div>
+                </div>
+              </Reveal>
             </div>
 
             <Reveal delay={0.1} className="mt-14 flex flex-wrap items-center gap-4">
@@ -108,7 +131,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

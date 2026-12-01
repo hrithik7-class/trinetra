@@ -26,7 +26,7 @@ export default function About() {
         style={{ x: x1 }}
         className="pointer-events-none font-display text-[18vw] leading-none whitespace-nowrap text-brand-ink/[0.05]"
       >
-        Trinetra Media • Trinetra Media
+        Trinetra Sports • Trinetra Sports
       </motion.p>
       <motion.p
         style={{ x: x2 }}

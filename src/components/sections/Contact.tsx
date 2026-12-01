@@ -98,7 +98,7 @@ function ChatWindow({ onComposed }: { onComposed: (text: string) => void }) {
     if (!inView) return;
     let cancelled = false;
     (async () => {
-      await reply("Hey there 👋 This is Trinetra Media.", 900);
+      await reply("Hey there 👋 This is Trinetra Sports.", 900);
       if (cancelled) return;
       await reply("We'll schedule a quick call to show how we can level up your team's presence.");
       if (cancelled) return;
@@ -122,7 +122,7 @@ function ChatWindow({ onComposed }: { onComposed: (text: string) => void }) {
     push("me", t);
     setDraft("");
     setStage("done");
-    const composed = `Hi Trinetra Media! ${t}`;
+    const composed = `Hi Trinetra Sports! ${t}`;
     setFinalText(composed);
     onComposed(composed);
     await reply("Love it 🔥 Tap below and your message will be waiting in WhatsApp.");
@@ -146,7 +146,7 @@ function ChatWindow({ onComposed }: { onComposed: (text: string) => void }) {
             <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-[#202c33] bg-[#25D366]" />
           </span>
           <div className="flex-1 leading-tight">
-            <p className="text-sm font-semibold">Trinetra Media</p>
+            <p className="text-sm font-semibold">Trinetra Sports</p>
             <p className="text-[11px] text-[#25D366]">{typing ? "typing…" : "online"}</p>
           </div>
           <Video className="h-5 w-5 text-white/60" />
@@ -292,7 +292,7 @@ function Marquee({ reverse = false }: { reverse?: boolean }) {
 }
 
 export default function Contact() {
-  const [composed, setComposed] = useState("Hi Trinetra Media!");
+  const [composed, setComposed] = useState("Hi Trinetra Sports!");
 
   return (
     <section id="contact" className="relative bg-white px-3 py-16 sm:px-5 sm:py-24">

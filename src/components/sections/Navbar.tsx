@@ -56,7 +56,7 @@ export default function Navbar() {
         <nav
           className="mx-auto flex max-w-7xl items-center justify-between rounded-none bg-transparent px-2 py-3 md:rounded-2xl md:px-5"
         >
-          <Link href="/" aria-label="Trinetra Media — home">
+          <Link href="/" aria-label="Trinetra Sports — home">
             {/* During the intro the real logo is in the centre of the screen; it flies here on finish */}
             {done ? (
               <Logo shared light={!onLight} />

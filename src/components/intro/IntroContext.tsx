@@ -2,14 +2,22 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-type IntroState = { done: boolean; finish: () => void };
+type IntroState = { done: boolean; skipped: boolean; finish: (skipped?: boolean) => void };
 
-const IntroContext = createContext<IntroState>({ done: true, finish: () => {} });
+const IntroContext = createContext<IntroState>({ done: true, skipped: false, finish: () => {} });
 
-/** Tracks whether the opening logo animation has finished. */
+/**
+ * Tracks whether the opening logo animation has finished.
+ * `skipped` = the visitor has seen it before, so it never played (the navbar logo then appears without flying in).
+ */
 export function IntroProvider({ children }: { children: ReactNode }) {
   const [done, setDone] = useState(false);
-  return <IntroContext.Provider value={{ done, finish: () => setDone(true) }}>{children}</IntroContext.Provider>;
+  const [skipped, setSkipped] = useState(false);
+  const finish = (skip = false) => {
+    setSkipped(skip);
+    setDone(true);
+  };
+  return <IntroContext.Provider value={{ done, skipped, finish }}>{children}</IntroContext.Provider>;
 }
 
 export const useIntro = () => useContext(IntroContext);

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Trinetra Media palette
+/* Trinetra Sports palette
    #FF6B1A primary orange — buttons, highlights, key stats, CTAs
    #111111 black/charcoal — hero, navigation, footer, premium contrast
    #FFFFFF white          — main content sections
@@ -151,4 +151,9 @@ body {
   .ambient-glow, .animate-pulse-glow {
     animation: none;
   }
+}
+
+/* Returning visitors: hide the intro before React hydrates so it never flashes (flag set by the inline script in layout). */
+html[data-intro-seen] .intro-root {
+  display: none !important;
 }

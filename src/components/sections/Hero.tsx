@@ -209,7 +209,7 @@ function ReelCard({
         <div className="mt-3 flex items-center justify-between">
           <span className="flex items-center gap-2 text-[11px] font-semibold">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-orange text-[9px] font-bold">TM</span>
-            trinetra.media
+            trinetra.sports
           </span>
           <span className="rounded-full bg-brand-orange px-2 py-0.5 font-heading text-[10px] font-semibold tracking-[0.2em] uppercase">
             {reel.tag}

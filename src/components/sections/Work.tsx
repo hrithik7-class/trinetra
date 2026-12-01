@@ -131,14 +131,14 @@ function WorkCard({
     <button
       type="button"
       onClick={onOpen}
-      onPointerEnter={featured ? undefined : start}
-      onPointerLeave={featured ? undefined : stop}
+      onPointerEnter={featured || !item.video ? undefined : start}
+      onPointerLeave={featured || !item.video ? undefined : stop}
       onPointerMove={onMove}
       aria-label={`Open project: ${item.title}`}
       className="group relative block h-full w-full overflow-hidden rounded-2xl bg-brand-ink text-left text-white focus-visible:ring-4 focus-visible:ring-brand-orange/60 focus-visible:outline-none sm:rounded-[1.75rem]"
     >
       {/* Media */}
-      {featured ? (
+      {featured && item.video ? (
         <AutoVideo src={item.video} poster={item.image} className="absolute inset-0 transition-transform duration-[1.4s] group-hover:scale-105" />
       ) : (
         <>
@@ -149,16 +149,18 @@ function WorkCard({
             sizes="(min-width:1024px) 25vw, 50vw"
             className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
           />
-          <video
-            ref={videoRef}
-            src={item.video}
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
-          />
+          {item.video && (
+            <video
+              ref={videoRef}
+              src={item.video}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
         </>
       )}
 
@@ -173,7 +175,7 @@ function WorkCard({
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="rounded-full bg-brand-orange px-2.5 py-0.5 font-heading text-xs tracking-wider uppercase sm:text-sm">{item.tag}</span>
           <span className="rounded-full border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-bold tracking-widest backdrop-blur-md">
-            {featured ? (
+            {featured && item.video ? (
               <span className="flex items-center gap-1">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" /> LIVE
               </span>
@@ -188,7 +190,7 @@ function WorkCard({
       </div>
 
       {/* Play hint */}
-      {!featured && (
+      {!featured && item.video && (
         <span
           className={`absolute top-1/2 left-1/2 z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-white/20 text-white shadow-xl backdrop-blur-md transition-all duration-500 ${
             playing ? "scale-50 opacity-0" : "scale-100 opacity-100 group-hover:scale-110"
@@ -208,7 +210,7 @@ function WorkCard({
             featured ? "text-4xl sm:text-6xl" : small ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
           }`}
         >
-          {item.title}
+          <TitleText item={item} />
         </h3>
         <p
           className={`mt-2 text-xs text-white/80 transition-all duration-500 sm:text-sm ${
@@ -284,7 +286,11 @@ function Lightbox({
             vertical ? "mx-auto aspect-[9/16] h-[55vh] md:h-[80vh] md:max-h-[720px]" : "aspect-video md:aspect-auto md:min-h-[460px]"
           }`}
         >
-          <video src={item.video} poster={item.image} autoPlay muted loop playsInline controls className="absolute inset-0 h-full w-full object-cover" />
+          {item.video ? (
+            <video src={item.video} poster={item.image} autoPlay muted loop playsInline controls className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <Image src={item.image} alt={item.title} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          )}
         </div>
         <div className="flex flex-col overflow-y-auto p-7">
           <div className="flex items-center justify-between">
@@ -300,7 +306,7 @@ function Lightbox({
             </button>
           </div>
           <p className="mt-6 font-heading text-lg tracking-[0.25em] text-brand-muted uppercase">{item.client}</p>
-          <h3 className="font-display text-5xl leading-none text-brand-ink">{item.title}</h3>
+          <h3 className="font-display text-5xl leading-none text-brand-ink"><TitleText item={item} /></h3>
           <p className="mt-4 text-brand-muted">{item.caption}</p>
 
           <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
@@ -338,6 +344,20 @@ function Lightbox({
         </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+/** Project title; the `highlight` part (e.g. a celebrity's name) gets the orange marker underline. */
+function TitleText({ item }: { item: WorkItem }) {
+  const h = item.highlight;
+  const at = h ? item.title.indexOf(h) : -1;
+  if (!h || at < 0) return <>{item.title}</>;
+  return (
+    <>
+      {item.title.slice(0, at)}
+      <Underline>{h}</Underline>
+      {item.title.slice(at + h.length)}
+    </>
   );
 }
 

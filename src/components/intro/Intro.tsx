@@ -5,8 +5,11 @@ import { useEffect } from "react";
 import { useIntro } from "./IntroContext";
 
 const NAME = "TRINETRA";
-const SUB = "MEDIA";
+const SUB = "SPORTS";
 const TAGLINE = "Sports Content & Media Studio";
+
+/** localStorage flag: the intro only plays on a visitor's first ever visit. */
+export const INTRO_SEEN_KEY = "trinetra-intro-seen";
 
 const DURATION = 7500; // ms before the logo + name fly to the navbar
 
@@ -25,7 +28,7 @@ const T_OUT = 6.8; //    rule + tagline fade so only logo + name fly to the navb
 /**
  * Opening sequence (inspired by ranchititans.com's crest → rule → tagline intro):
  *  1. charcoal screen, the logo appears alone with a glow; the "third eye" draws + blinks
- *  2. TRINETRA MEDIA is typed out beneath it with a caret
+ *  2. TRINETRA SPORTS is typed out beneath it with a caret
  *  3. an orange rule grows out from the centre, tagline appears under it
  *  4. logo + name fly into the navbar (shared layoutIds with <Logo shared />),
  *     the screen wipes up and the hero animates in.
@@ -35,13 +38,22 @@ export default function Intro() {
   const { done, finish } = useIntro();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finish();
+    let seen = false;
+    try {
+      seen = !!localStorage.getItem(INTRO_SEEN_KEY);
+    } catch {}
+    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish(true);
       return;
     }
     document.body.style.overflow = "hidden";
     window.scrollTo(0, 0);
-    const t = setTimeout(finish, DURATION);
+    const t = setTimeout(() => {
+      try {
+        localStorage.setItem(INTRO_SEEN_KEY, "1");
+      } catch {}
+      finish();
+    }, DURATION);
     return () => {
       clearTimeout(t);
       document.body.style.overflow = "";
@@ -69,7 +81,7 @@ export default function Intro() {
             initial={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1], delay: 0.15 }}
-            className="fixed inset-0 z-40 bg-brand-ink"
+            className="intro-root fixed inset-0 z-40 bg-brand-ink"
           >
             <div className="backing-drift absolute inset-0 opacity-30" />
             {/* glow that builds behind the logo, then breathes */}
@@ -87,7 +99,7 @@ export default function Intro() {
 
       {/* Big brand — unmounts on finish so <Logo shared /> in the navbar animates from here */}
       {!done && (
-        <div className="pointer-events-none fixed inset-0 z-[60] grid place-items-center px-6">
+        <div className="intro-root pointer-events-none fixed inset-0 z-[60] grid place-items-center px-6">
           <div className="flex flex-col items-center">
             <motion.span
               layoutId="brand-mark"
