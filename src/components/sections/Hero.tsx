@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, animate, motion, motionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { CalendarDays, Heart, MessageCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SCHEDULE_URL, SERVICES, WHATSAPP_URL } from "@/lib/data";
@@ -142,8 +142,7 @@ function ReelCard({
   front,
   play,
   zIndex,
-  onSwipe,
-  onDragState,
+  x,
 }: {
   reel: (typeof REELS)[number];
   index: number;
@@ -151,15 +150,13 @@ function ReelCard({
   front: number;
   play: boolean;
   zIndex: number;
-  onSwipe: () => void;
-  onDragState: (dragging: boolean) => void;
+  x: MotionValue<number>;
 }) {
-  const x = useMotionValue(0);
   const isFront = pos === 0;
 
   return (
     <motion.div
-      style={{ x, zIndex, touchAction: "pan-y" }}
+      style={{ x, zIndex }}
       initial={{ opacity: 0, y: 80, rotate: 0 }}
       animate={
         play
@@ -167,17 +164,6 @@ function ReelCard({
           : undefined
       }
       transition={{ ...SPRING, opacity: { duration: 0.4 }, delay: play && front === 0 && !isFront ? 0.4 + index * 0.1 : 0 }}
-      drag={isFront ? "x" : false}
-      dragMomentum={false}
-      dragElastic={0.85}
-      dragConstraints={{ left: 0, right: 0 }}
-      onDragStart={() => onDragState(true)}
-      onDragEnd={(_, info) => {
-        onDragState(false);
-        if (Math.abs(info.offset.x) > SWIPE_DISTANCE || Math.abs(info.velocity.x) > SWIPE_VELOCITY) onSwipe();
-        else animate(x, 0, SPRING); // not far enough: glide back
-      }}
-      whileDrag={{ cursor: "grabbing", scale: 1.03 }}
       className={`absolute inset-0 origin-bottom-left overflow-hidden rounded-[1.8rem] border border-white/15 bg-brand-charcoal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] select-none ${
         isFront ? "cursor-grab" : ""
       }`}
@@ -246,10 +232,39 @@ function ReelStack({ play }: { play: boolean }) {
   const [leaving, setLeaving] = useState<number | null>(null); // card that has just been swiped: stays on top while it flies to the back
   const [touched, setTouched] = useState(false);
 
-  const next = () => {
+  const [xs] = useState(() => REELS.map(() => motionValue(0)));
+  const gesture = useRef<{ id: number; startX: number; lastX: number; lastT: number; v: number } | null>(null);
+
+  const go = (dir: 1 | -1) => {
     setLeaving(front);
-    setFront((f) => (f + 1) % REELS.length);
+    setFront((f) => (f + dir + REELS.length) % REELS.length);
     setTouched(true);
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (!play || gesture.current) return;
+    gesture.current = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, lastT: performance.now(), v: 0 };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    const now = performance.now();
+    g.v = ((e.clientX - g.lastX) / Math.max(now - g.lastT, 1)) * 1000;
+    g.lastX = e.clientX;
+    g.lastT = now;
+    xs[front].set(e.clientX - g.startX);
+  };
+  const endGesture = (e: React.PointerEvent, cancelled: boolean) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesture.current = null;
+    setDragging(false);
+    const dx = e.clientX - g.startX;
+    const swiped = !cancelled && (Math.abs(dx) > SWIPE_DISTANCE || Math.abs(g.v) > SWIPE_VELOCITY);
+    if (swiped) go((Math.abs(dx) > SWIPE_DISTANCE ? dx : g.v) < 0 ? 1 : -1);
+    else animate(xs[front], 0, SPRING); // not far enough: glide back
   };
 
   // auto-advance; the timer restarts after every change and pauses while a card is being dragged
@@ -266,7 +281,14 @@ function ReelStack({ play }: { play: boolean }) {
   }, [leaving]);
 
   return (
-    <div className="relative mx-auto h-[420px] w-[236px] sm:h-[500px] sm:w-[280px]">
+    <div
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={(e) => endGesture(e, false)}
+      onPointerCancel={(e) => endGesture(e, true)}
+      style={{ touchAction: "pan-y" }}
+      className="relative mx-auto h-[420px] w-[236px] cursor-grab select-none sm:h-[500px] sm:w-[280px]"
+    >
       {REELS.map((r, i) => {
         const pos = (i - front + REELS.length) % REELS.length;
         return (
@@ -278,8 +300,7 @@ function ReelStack({ play }: { play: boolean }) {
             front={front}
             play={play}
             zIndex={i === leaving ? 11 : 10 - pos}
-            onSwipe={next}
-            onDragState={setDragging}
+            x={xs[i]}
           />
         );
       })}
@@ -363,7 +384,6 @@ export default function Hero() {
   const { done } = useIntro(); // hold the entrance until the intro hands over
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const pitchScale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
 
   const rise = (delay: number) => ({
@@ -391,7 +411,7 @@ export default function Hero() {
       <Viewfinder show={done} />
 
       <motion.div
-        style={{ y, opacity }}
+        style={{ y }}
         className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pt-32 pb-16 sm:px-10 lg:grid-cols-[1.35fr_1fr] lg:pt-28"
       >
         {/* Copy */}
