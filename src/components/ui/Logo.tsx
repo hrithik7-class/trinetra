@@ -21,43 +21,9 @@ export function TrishulGlyph({ className = "h-10 w-auto" }: { className?: string
 const FLY = 2.2; // seconds the logo takes to glide from the centre to the navbar
 const SIZE = "h-[1.35rem] md:h-[1.9rem]"; // trishul height inside the 48px tile (leaves headroom for the flames)
 
-/** A flame: an orange teardrop with a yellow core that licks up and sways. */
-function Wisp({ left, top, w, h, delay }: { left: string; top: string; w: number; h: number; delay: number }) {
-  return (
-    // outer: the flame slowly kindles (grows from a spark and brightens)
-    <motion.span
-      aria-hidden
-      className="absolute"
-      style={{ left, top, width: w, height: h, x: "-50%", y: "-92%", transformOrigin: "50% 100%" }}
-      initial={{ opacity: 0, scale: 0.15 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 3, delay, ease: [0.22, 0.6, 0.3, 1] }}
-    >
-      {/* inner: gentle, slow flicker once lit */}
-      <motion.svg
-        viewBox="0 0 10 16"
-        className="h-full w-full overflow-visible"
-        style={{ transformOrigin: "50% 100%" }}
-        animate={{ scaleY: [1, 1.1, 0.95, 1.06, 1], scaleX: [1, 0.93, 1.05, 0.96, 1], rotate: [0, -3, 2, -2, 0] }}
-        transition={{ duration: 3.2, delay: delay + 2.5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <defs>
-          <linearGradient id="flame-o" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#ff4a00" />
-            <stop offset="0.6" stopColor="#ff8a1f" />
-            <stop offset="1" stopColor="#ffc233" />
-          </linearGradient>
-        </defs>
-        <path d="M5 0C6.3 4.5 10 7 10 11.2 10 14 7.8 16 5 16S0 14 0 11.2C0 8.6 2.4 7 3 4.2 3.8 5.3 4.2 6 4.4 6.6 4.9 4.6 5.3 2.4 5 0z" fill="url(#flame-o)" />
-        <path d="M5 6.5c.9 2.6 2.7 3.6 2.7 6C7.7 14.4 6.5 16 5 16s-2.7-1.6-2.7-3.5c0-1.6 1.4-2.6 2.7-6z" fill="#fff1a8" opacity="0.95" />
-      </motion.svg>
-    </motion.span>
-  );
-}
-
 /**
  * The trishul with fire: a band of flame sweeps up the shaft through the prongs (clipped to the trishul's
- * own shape), and one flame keeps flickering over the three tips.
+ * own shape).
  */
 export function FlameTrishul({ delay = 0 }: { delay?: number }) {
   const mask = {
@@ -92,8 +58,6 @@ export function FlameTrishul({ delay = 0 }: { delay?: number }) {
           }}
         />
       </span>
-      {/* one flame sitting over all three tips */}
-      <Wisp left="50%" top="22%" w={17} h={18} delay={delay + 0.2} />
     </span>
   );
 }
