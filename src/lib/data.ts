@@ -36,14 +36,14 @@ export const NAV_LINKS = [
 // `note` = a few words on what we did; `logo` (optional) shows in the cell and animates on hover / tap; drop a transparent PNG in public/media/logos and add it here.
 export type Client = { name: string; type: string; note: string; logo?: { src: string; w: number; h: number } };
 export const CLIENTS: Client[] = [
-  { name: "ISPL T10", type: "League", note: "Event coverage", logo: { src: "/media/logos/ispl.png", w: 259, h: 355 } },
-  { name: "Kolkata Knight Riders", type: "Franchise", note: "Player & partner content", logo: { src: "/media/logos/kkr.png", w: 269, h: 420 } },
-  { name: "VCL", type: "League", note: "League coverage", logo: { src: "/media/logos/vcl.png", w: 370, h: 420 } },
-  { name: "Maharaja Trophy KSCA T20", type: "League", note: "Tournament coverage", logo: { src: "/media/logos/maharaja.png", w: 209, h: 254 } },
-  { name: "Pro Kabaddi League", type: "League", note: "League content", logo: { src: "/media/logos/pkl.png", w: 420, h: 150 } },
-  { name: "Cartoon Network", type: "Brand", note: "Brand content", logo: { src: "/media/logos/cartoon-network.png", w: 420, h: 255 } },
-  { name: "Andhra Tennis Ball Premier League", type: "League", note: "League coverage", logo: { src: "/media/logos/atbpl.png", w: 302, h: 257 } },
-  { name: "Gujarat Cricket League 2.0", type: "League", note: "League coverage", logo: { src: "/media/logos/gcl.png", w: 420, h: 317 } },
+  { name: "ISPL T10", type: "League", note: "Multi-team media management", logo: { src: "/media/logos/ispl.png", w: 259, h: 355 } },
+  { name: "Kolkata Knight Riders", type: "Franchise", note: "Fan-based content", logo: { src: "/media/logos/kkr.png", w: 269, h: 420 } },
+  { name: "VCL", type: "League", note: "Media management for 5 teams", logo: { src: "/media/logos/vcl.png", w: 370, h: 420 } },
+  { name: "Maharaja Trophy KSCA T20", type: "League", note: "Tournament media management", logo: { src: "/media/logos/maharaja.png", w: 209, h: 254 } },
+  { name: "Pro Kabaddi League", type: "League", note: "Team media management", logo: { src: "/media/logos/pkl.png", w: 420, h: 150 } },
+  { name: "Cartoon Network", type: "Brand", note: "Brand content & digital campaigns", logo: { src: "/media/logos/cartoon-network.png", w: 420, h: 255 } },
+  { name: "Andhra Tennis Ball Premier League", type: "League", note: "League social media management", logo: { src: "/media/logos/atbpl.png", w: 302, h: 257 } },
+  { name: "Gujarat Cricket League 2.0", type: "League", note: "League media management", logo: { src: "/media/logos/gcl.png", w: 420, h: 317 } },
 ];
 
 export type Service = { title: string; description: string; icon: LucideIcon; tag: string };

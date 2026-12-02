@@ -148,9 +148,9 @@ function ClientCell({ client: c, index: i }: { client: Client; index: number }) 
         <p
           className={`flex items-center gap-1 overflow-hidden text-xs font-medium transition-all duration-500 sm:text-sm ${
             c.logo
-              ? `mt-1.5 max-h-10 opacity-100 ${open ? "text-white" : "text-brand-orange"}`
+              ? `mt-1.5 max-h-16 opacity-100 ${open ? "text-white" : "text-brand-orange"}`
               : open
-                ? "mt-2 max-h-10 text-white opacity-100"
+                ? "mt-2 max-h-16 text-white opacity-100"
                 : "mt-0 max-h-0 text-white opacity-0"
           }`}
         >
