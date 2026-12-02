@@ -6,6 +6,7 @@ import { Heart } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { BENEFITS } from "@/lib/data";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import AutoVideo from "@/components/ui/AutoVideo";
 
 /* ------------------------------------------------------------------ */
 /* Board pieces: tape, pin, and the draggable wrapper                  */
@@ -104,16 +105,7 @@ function Reel() {
     <div className="relative rounded-[1.4rem] bg-brand-ink p-1.5">
       <PushPin className="-top-2 left-1/2 -translate-x-1/2" />
       <div className="relative aspect-[9/16] overflow-hidden rounded-[1.1rem]">
-        <video
-          src="/media/video/fans-phones.mp4"
-          poster="/media/img/fans-phones.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
+        <AutoVideo src="/media/video/fans-phones.mp4" poster="/media/img/fans-phones.jpg" className="pointer-events-none absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
         <Heart className="absolute right-2.5 bottom-24 h-5 w-5 fill-brand-orange text-brand-orange" />
         <div className="absolute inset-x-3 bottom-3 text-white">

@@ -7,6 +7,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { SERVICES, SCHEDULE_URL } from "@/lib/data";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading, { Underline } from "@/components/ui/SectionHeading";
+import AutoVideo from "@/components/ui/AutoVideo";
 
 /* ------------------------------------------------------------------ */
 /* Per-service media + deliverables (deliverables come from the copy)  */
@@ -43,16 +44,7 @@ const EXTRA: { media: Media; deliverables: string[] }[] = [
 
 function MediaFill({ media, alt }: { media: Media; alt: string }) {
   return media.kind === "video" ? (
-    <video
-      src={media.src}
-      poster={media.poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-      aria-hidden
-      className="absolute inset-0 h-full w-full object-cover"
-    />
+    <AutoVideo src={media.src} poster={media.poster} className="absolute inset-0" />
   ) : (
     <Image src={media.src} alt={alt} fill sizes="360px" className="object-cover" />
   );

@@ -80,6 +80,8 @@ body {
   50% { opacity: .4; transform: scale(1.15) translate(4%, -3%); }
   100% { opacity: .25; transform: scale(.9) translate(-3%, 4%); }
 }
+/* Soft light blob. A gradient, not filter: blur(), which is expensive to animate in Safari. */
+.glow { background: radial-gradient(closest-side, currentColor, transparent); }
 .ambient-glow { animation: pulseGlow 12s ease-in-out infinite alternate; }
 
 /* ---------- Drifting dot backdrop ---------- */

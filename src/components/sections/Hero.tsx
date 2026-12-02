@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, animate, motion, motionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { AnimatePresence, animate, motion, motionValue, useInView, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { CalendarDays, Heart, MessageCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SCHEDULE_URL, SERVICES, WHATSAPP_URL } from "@/lib/data";
@@ -56,7 +56,9 @@ function PitchLines({ play }: { play: boolean }) {
 
 function Timecode() {
   const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref);
   useEffect(() => {
+    if (!inView) return;
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -67,7 +69,7 @@ function Timecode() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [inView]);
   return (
     <span ref={ref} className="tabular-nums">
       00:00:00:00
@@ -168,7 +170,7 @@ function ReelCard({
         isFront ? "cursor-grab" : ""
       }`}
     >
-      {isFront ? (
+      {isFront && play ? (
         <video
           key={front}
           src={reel.video}
@@ -398,8 +400,8 @@ export default function Hero() {
       <motion.div style={{ scale: pitchScale }} className="absolute inset-0">
         <PitchLines play={done} />
       </motion.div>
-      <div className="ambient-glow absolute -top-48 left-1/4 h-[520px] w-[520px] rounded-full bg-brand-orange/25 blur-[140px]" />
-      <div className="ambient-glow absolute right-0 -bottom-40 h-[480px] w-[480px] rounded-full bg-brand-orange/20 blur-[140px] [animation-delay:-6s]" />
+      <div className="ambient-glow absolute -top-48 left-1/4 h-[520px] w-[520px] rounded-full glow scale-150 text-brand-orange/25" />
+      <div className="ambient-glow absolute right-0 -bottom-40 h-[480px] w-[480px] rounded-full glow scale-150 text-brand-orange/20 [animation-delay:-6s]" />
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
         style={{
