@@ -112,7 +112,7 @@ export default function Intro() {
 
       {/* Big brand — unmounts on finish so <Logo shared /> in the navbar animates from here */}
       {!done && (
-        <div className="intro-root pointer-events-none fixed inset-0 z-[60] grid place-items-center px-6">
+        <div className="intro-root pointer-events-none fixed inset-0 z-[60] grid grid-cols-1 place-items-center px-6">
           <div className="flex flex-col items-center">
             <motion.span
               layoutId="brand-mark"
@@ -161,7 +161,7 @@ export default function Intro() {
             >
               <motion.span
                 layoutId="brand-name"
-                className="relative mt-7 block font-display text-6xl leading-none whitespace-nowrap text-white sm:text-8xl"
+                className="relative mt-7 block font-display text-[length:min(12vw,6rem)] leading-none whitespace-nowrap text-white"
               >
                 {letters.map(({ l, orange }, i) => {
                   const last = i === letters.length - 1;
@@ -211,7 +211,7 @@ export default function Intro() {
                   transition={{ duration: 0.5, delay: T_LINE, ease: [0.19, 1, 0.22, 1] }}
                   className="h-px w-full bg-gradient-to-r from-transparent via-brand-orange to-transparent shadow-[0_0_12px_#ff6b1a]"
                 />
-                <p className="mt-5 text-center font-heading text-xs font-semibold tracking-[0.5em] text-white/70 uppercase sm:text-sm">
+                <p className="mt-5 text-center font-heading text-[11px] font-semibold tracking-[0.25em] whitespace-nowrap text-white/70 uppercase sm:text-sm sm:tracking-[0.5em]">
                   {TAGLINE.split("").map((c, i) => (
                     <motion.span
                       key={i}
