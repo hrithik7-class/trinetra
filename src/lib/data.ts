@@ -37,7 +37,7 @@ export const NAV_LINKS = [
 export type Client = { name: string; type: string; note: string; logo?: { src: string; w: number; h: number } };
 export const CLIENTS: Client[] = [
   { name: "ISPL T10", type: "League", note: "Multi-team media management", logo: { src: "/media/logos/ispl.png", w: 259, h: 355 } },
-  { name: "Kolkata Knight Riders", type: "Franchise", note: "Fan-based content", logo: { src: "/media/logos/kkr.png", w: 269, h: 420 } },
+  { name: "Kolkata Knight Riders", type: "Franchise", note: "Fan engagement content", logo: { src: "/media/logos/kkr.png", w: 269, h: 420 } },
   { name: "VCL", type: "League", note: "Media management for 5 teams", logo: { src: "/media/logos/vcl.png", w: 370, h: 420 } },
   { name: "Maharaja Trophy KSCA T20", type: "League", note: "Tournament media management", logo: { src: "/media/logos/maharaja.png", w: 209, h: 254 } },
   { name: "Pro Kabaddi League", type: "League", note: "Team media management", logo: { src: "/media/logos/pkl.png", w: 420, h: 150 } },
