@@ -308,7 +308,7 @@ export default function Contact() {
           <Marquee />
           <Marquee reverse />
         </div>
-        <div className="ambient-glow pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-brand-orange/40 blur-[120px]" />
+        <div className="ambient-glow pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full glow scale-150 text-brand-orange/40" />
 
         <div className="relative grid items-center gap-14 px-6 py-16 sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           {/* Copy + magnetic button */}

@@ -518,8 +518,8 @@ export default function Work() {
     <section id="work" className="relative overflow-clip bg-brand-grey px-3 py-28 sm:px-5">
       <div className="backing-drift-light absolute inset-0 opacity-60" />
       {/* colour blobs give the glass something to blur */}
-      <div className="ambient-glow pointer-events-none absolute top-40 right-[10%] h-72 w-72 rounded-full bg-brand-orange/30 blur-[90px]" />
-      <div className="ambient-glow pointer-events-none absolute top-64 left-[30%] h-56 w-56 rounded-full bg-amber-300/30 blur-[90px] [animation-delay:-5s]" />
+      <div className="ambient-glow pointer-events-none absolute top-40 right-[10%] h-72 w-72 rounded-full glow scale-150 text-brand-orange/30" />
+      <div className="ambient-glow pointer-events-none absolute top-64 left-[30%] h-56 w-56 rounded-full glow scale-150 text-amber-300/30 [animation-delay:-5s]" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}

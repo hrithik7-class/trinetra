@@ -26,7 +26,7 @@ export default function TalentPage() {
       <Navbar />
       <main className="bg-brand-ink text-white">
         <section className="relative overflow-hidden px-5 pt-40 pb-20">
-          <div className="ambient-glow absolute -top-40 left-1/3 h-[480px] w-[480px] rounded-full bg-brand-orange/20 blur-[140px]" />
+          <div className="ambient-glow absolute -top-40 left-1/3 h-[480px] w-[480px] rounded-full glow scale-150 text-brand-orange/20" />
           <div className="relative mx-auto max-w-7xl">
             <Reveal>
               <Eyebrow index="+" dark>

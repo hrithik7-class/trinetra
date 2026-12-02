@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Muted looping video that only plays while it is on screen. */
+/** Muted looping video that only downloads and plays while it is on screen. */
 export default function AutoVideo({
   src,
   poster,
@@ -36,7 +36,7 @@ export default function AutoVideo({
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-hidden
       className={`h-full w-full object-cover ${className}`}
     />

@@ -13,7 +13,7 @@ const CONNECTS = ["Leagues", "Audiences", "Athletes", "Entertainment"];
 export default function Partnerships() {
   return (
     <section id="partnerships" className="relative overflow-hidden bg-brand-ink px-5 py-28 text-white">
-      <div className="ambient-glow absolute -top-40 -right-20 h-[460px] w-[460px] rounded-full bg-brand-orange/20 blur-[140px]" />
+      <div className="ambient-glow absolute -top-40 -right-20 h-[460px] w-[460px] rounded-full glow scale-150 text-brand-orange/20" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
         <div>
