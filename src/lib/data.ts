@@ -301,11 +301,13 @@ export const TEAM: TeamMember[] = [
     name: "Md. Rizwan",
     role: "Chief Content Officer",
     bio: "Leads content strategy and creative direction, developing engaging digital content and social media campaigns for sports teams, leagues and brands.",
+    photo: "/media/team/rizwan.jpg",
   },
   {
     name: "Kingshuk Chakraborty",
     role: "Chief Production Officer",
     bio: "Oversees content production and execution, coordinating media workflows to deliver high-quality sports photography, videos and digital campaigns.",
+    photo: "/media/team/kingshuk.jpg",
   },
   {
     name: "Purushottam Raj",
